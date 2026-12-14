@@ -1,4 +1,4 @@
-# SiderealEcho · 电子书角色扮演 RAG 网站
+# SiderealEcho · 角色扮演 RAG
 
 本地优先的单用户网站：上传电子书（PDF / DOCX / TXT）→ 自动解析、切分、向量化，形成「个人 RAG 私域」→ 自动抽取角色（LLM 抽取 + 人工审核）→ 选择角色进行**不 OOC** 的流式角色扮演对话。小说原文与对话全部落盘本地，不上云；全流程数据格式清晰，可直接导出微调数据集（ShareGPT / Alpaca / ChatML）。
 
