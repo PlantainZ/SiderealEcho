@@ -9,7 +9,7 @@
 - 本地存储：`data/<novel_id>/`（原文、文本、分块、向量、摘要、角色、对话日志）
 - 微调数据导出：ShareGPT / Alpaca / ChatML / 角色卡
 
-# 正在修缮 _v0.1
+## 正在修缮 _v0.1
 - 将sqlite替换成postgreSQL，所有文档用pg本地存储。
 - Readme修缮
 
