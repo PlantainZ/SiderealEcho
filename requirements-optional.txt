@@ -1,0 +1,9 @@
+# 可选依赖：按需安装
+
+# 本地 embedding（默认 bge-m3）。未安装时把 config.yaml 里 embedding.provider 改为 openai_compat
+# 或 hashing（仅测试用），否则会在嵌入阶段给出可读报错。
+sentence-transformers>=3.0
+
+# 备选向量库后端。默认使用内置 NumpyVectorStore（无需本依赖，见 docs/architecture.md）。
+# 若要切到 ChromaDB 后端，安装后把 config.yaml 里 rag.vector_store 改为 chroma。
+chromadb>=0.5

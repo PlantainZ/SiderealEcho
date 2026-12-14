@@ -1,0 +1,47 @@
+# ============================================================
+# SiderealEcho 配置模板
+# 复制为 config.yaml 后按需修改。所有模型/embedding/切分/检索参数集中于此。
+# 也可用环境变量覆盖（前缀 SIDEREAL_，见 docs/architecture.md）。
+# ============================================================
+
+llm:
+  # provider 可选: ollama | openai_compat
+  #   ollama        -> 本地 Ollama 的 OpenAI 兼容端点（默认，全部不出本机）
+  #   openai_compat -> 任意 OpenAI 兼容端点（DeepSeek / OpenAI / vLLM 等）
+  provider: ollama
+  base_url: http://127.0.0.1:11434/v1
+  api_key: ""                     # 本地 Ollama 留空；云 API 填 key
+  models:
+    chat: qwen2.5:14b-instruct    # 角色扮演用（可小）
+    extract: qwen2.5:14b-instruct # 角色/剧情抽取用（可大）
+    summarize: qwen2.5:14b-instruct
+  temperature: 0.7
+  timeout_seconds: 180
+  max_retries: 2
+
+embedding:
+  # provider 可选: local | openai_compat | hashing
+  #   local         -> sentence-transformers 本地加载（需 requirements-optional.txt）
+  #   openai_compat -> OpenAI 兼容 embedding 端点
+  #   hashing       -> 确定性哈希伪向量，仅用于无模型时的测试/演示
+  provider: local
+  model: BAAI/bge-m3
+  base_url: ""                    # 为空时复用 llm.base_url
+  api_key: ""
+  dimension: 1024                 # bge-m3 维度；切换模型需同步修改
+  batch_size: 32
+
+rag:
+  vector_store: numpy             # numpy（内置，透明）| chroma（可选，需 chromadb）
+  chunk_size: 800                 # 中文字符
+  chunk_overlap: 100
+  top_k: 8                        # 每轮检索条数
+  context_budget_tokens: 4000     # 注入上下文的 token 预算
+
+storage:
+  data_dir: data                  # 相对项目根；所有本地数据落在此目录
+
+server:
+  cors_origins:                   # 前端开发服务器来源（生产同源则无需）
+    - http://127.0.0.1:5173
+    - http://localhost:5173

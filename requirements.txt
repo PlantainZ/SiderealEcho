@@ -1,0 +1,10 @@
+# 核心依赖（本地优先，全部可选安装见 requirements-optional.txt）
+Django>=6.1,<6.2
+djangorestframework>=3.15,<4
+django-cors-headers>=4.4,<5
+PyYAML>=6.0
+httpx>=0.27,<1
+PyMuPDF>=1.24
+python-docx>=1.1
+charset-normalizer>=3.3
+numpy>=1.26
